@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Germania+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 @import "tailwindcss";
 :root {
   --paper: #f4f0e9;
@@ -238,9 +238,9 @@ figure {
 
 .brand {
   width: max-content;
-  font-family: "Germania One";
-  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
-  font-weight: 600;
+  font-family: ""Archivo Black", sans-serif";
+  font-size: clamp(1.05rem, 2.0vw, 3rem);
+  font-weight: 800;
   letter-spacing: 0.01em;
 }
 
@@ -2718,6 +2718,305 @@ figure {
 
   .footer-links {
     gap: 18px 28px;
+  }
+}
+
+/* Curated portfolio chapters */
+
+.portfolio-subnav {
+  position: sticky;
+  top: 80px;
+  z-index: 80;
+  border-bottom: 1px solid rgba(23, 23, 22, 0.16);
+  background: rgba(244, 240, 233, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.portfolio-subnav .section-inner {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.portfolio-subnav-label {
+  color: var(--coral);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portfolio-subnav .section-inner > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+}
+
+.portfolio-subnav a {
+  position: relative;
+  padding: 24px 0 22px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.portfolio-subnav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 15px;
+  left: 0;
+  height: 2px;
+  background: var(--coral);
+  content: "";
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.portfolio-subnav a:hover,
+.portfolio-subnav a.is-current {
+  color: var(--ink);
+}
+
+.portfolio-subnav a:hover::after,
+.portfolio-subnav a.is-current::after {
+  transform: scaleX(1);
+}
+
+.portfolio-projects {
+  background: var(--ink);
+}
+
+.portfolio-project {
+  min-height: min(860px, calc(100vh - 146px));
+  padding: clamp(76px, 10vw, 150px) 0;
+}
+
+.portfolio-project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(42px, 8vw, 130px);
+}
+
+.portfolio-project:nth-child(even) .portfolio-project-grid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+}
+
+.portfolio-project:nth-child(even) .portfolio-project-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.portfolio-project:nth-child(even) .portfolio-project-media {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.portfolio-project--ink {
+  color: white;
+  background: #171716;
+}
+
+.portfolio-project--rust {
+  color: #241b16;
+  background: #d47a58;
+}
+
+.portfolio-project--blue {
+  color: white;
+  background: #244b52;
+}
+
+.portfolio-project--ochre {
+  color: #292015;
+  background: #d7a24b;
+}
+
+.portfolio-project--green {
+  color: white;
+  background: #315448;
+}
+
+.portfolio-project--rose {
+  color: #241b1d;
+  background: #d8aaa2;
+}
+
+.portfolio-project--night {
+  color: white;
+  background: #202a31;
+}
+
+.portfolio-project .work-meta {
+  color: currentColor;
+  opacity: 0.72;
+}
+
+.portfolio-project-copy h2 {
+  max-width: 9ch;
+  margin: 30px 0 24px;
+  font-size: clamp(3rem, 6.2vw, 7rem);
+  font-weight: 560;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+}
+
+.portfolio-project-copy .work-role {
+  margin-bottom: 24px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.portfolio-project-copy > p:not(.work-role) {
+  max-width: 390px;
+  margin: 0 0 32px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.portfolio-project .text-link {
+  border-color: currentColor;
+}
+
+.portfolio-project-media {
+  position: relative;
+  min-width: 0;
+  padding: 14px 14px 38px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.portfolio-project-media img,
+.portfolio-project-media .video-embed {
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+}
+
+.portfolio-project-media img {
+  height: 100%;
+}
+
+.portfolio-project-media figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  color: currentColor;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.classes-overview {
+  background: #e5d5bf;
+}
+
+.classes-overview .classes-story-grid {
+  position: relative;
+}
+
+.classes-video-block {
+  padding: 14px 14px 42px;
+  background: #f7f0e4;
+  box-shadow: 18px 18px 0 #be7655;
+  transform: rotate(1.2deg);
+}
+
+.classes-video-block .media-external-link {
+  color: var(--ink);
+}
+
+.booking-paths {
+  background: #f7f0e4;
+}
+
+.booking-path-grid article {
+  padding: clamp(28px, 4vw, 55px);
+  background: #e5d5bf;
+}
+
+.booking-path-grid article + article {
+  border-left-color: rgba(23, 23, 22, 0.2);
+  background: #d8aaa2;
+}
+
+.class-booking {
+  position: relative;
+  overflow: hidden;
+  background: #244b52;
+}
+
+.class-booking::before {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+.class-booking .booking-grid {
+  position: relative;
+}
+
+@media (max-width: 800px) {
+  .portfolio-subnav {
+    top: 68px;
+  }
+
+  .portfolio-subnav .section-inner {
+    min-height: 58px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .portfolio-subnav-label {
+    display: none;
+  }
+
+  .portfolio-subnav .section-inner > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .portfolio-subnav a {
+    padding: 20px 0 18px;
+    font-size: 0.67rem;
+  }
+
+  .portfolio-project {
+    min-height: 0;
+    padding: 74px 0 84px;
+  }
+
+  .portfolio-project-grid,
+  .portfolio-project:nth-child(even) .portfolio-project-grid {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+
+  .portfolio-project:nth-child(even) .portfolio-project-copy,
+  .portfolio-project:nth-child(even) .portfolio-project-media {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .portfolio-project-copy h2 {
+    font-size: clamp(3rem, 15vw, 5.5rem);
+  }
+
+  .classes-video-block {
+    transform: none;
   }
 }
 

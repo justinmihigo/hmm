@@ -8,7 +8,7 @@ const english = {
     about: 'About',
     portfolio: 'Portfolio',
     performance: 'Performance',
-    teaching: 'Teaching',
+    choreography: 'Choreography',
     filmScreen: 'Film & Screen',
     classes: 'Classes',
     press: 'Press',

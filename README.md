@@ -29,7 +29,7 @@ The React app handles these URLs:
 - `/`
 - `/portfolio/`
 - `/portfolio/performance/`
-- `/portfolio/teaching/`
+- `/portfolio/choreography/`
 - `/portfolio/film-screen/`
 - `/classes/`
 - `/contact/`
