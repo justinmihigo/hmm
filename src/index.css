@@ -238,10 +238,11 @@ figure {
 
 .brand {
   width: max-content;
-  font-family: ""Archivo Black", sans-serif";
-  font-size: clamp(1.05rem, 2.0vw, 3rem);
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-size: clamp(0.82rem, 1.25vw, 1.15rem);
   font-weight: 800;
   letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 
 .desktop-nav {
@@ -329,9 +330,14 @@ figure {
   left: 50%;
   width: 238px;
   padding: 11px;
-  border: 1px solid var(--line);
-  background: var(--paper-bright);
-  box-shadow: 0 18px 55px rgba(23, 23, 22, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  background: rgba(251, 250, 247, 0.88);
+  box-shadow:
+    0 18px 55px rgba(23, 23, 22, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
   visibility: hidden;
   transform: translate(-50%, -8px);
   opacity: 0;
@@ -367,6 +373,7 @@ figure {
   border-bottom: 1px solid var(--line);
   font-size: 0.82rem;
   font-weight: 600;
+  border-radius: 8px;
 }
 
 .portfolio-dropdown a:last-child {
@@ -375,6 +382,7 @@ figure {
 
 .portfolio-dropdown a:hover {
   color: var(--coral);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .header-cta {
@@ -2719,6 +2727,14 @@ figure {
   .footer-links {
     gap: 18px 28px;
   }
+
+  .newsletter form {
+    flex-direction: column;
+  }
+
+  .newsletter button {
+    min-height: 46px;
+  }
 }
 
 /* Curated portfolio chapters */
@@ -2737,16 +2753,12 @@ figure {
   display: flex;
   min-height: 66px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 24px;
 }
 
 .portfolio-subnav-label {
-  color: var(--coral);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: none;
 }
 
 .portfolio-subnav .section-inner > div {
@@ -2789,6 +2801,35 @@ figure {
   background: var(--ink);
 }
 
+.portfolio-category-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+  align-items: end;
+  gap: 40px;
+  padding-top: clamp(60px, 8vw, 110px);
+  padding-bottom: clamp(50px, 7vw, 90px);
+}
+
+.portfolio-category-intro .section-label {
+  grid-column: 1 / -1;
+}
+
+.portfolio-category-intro h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 560;
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+}
+
+.portfolio-category-intro p {
+  max-width: 580px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.4;
+}
+
 .portfolio-project {
   min-height: min(860px, calc(100vh - 146px));
   padding: clamp(76px, 10vw, 150px) 0;
@@ -2816,6 +2857,73 @@ figure {
 }
 
 .portfolio-project--ink {
+  color: white;
+}
+
+.newsletter {
+  width: min(100%, 560px);
+  margin: clamp(65px, 9vw, 110px) auto 0;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.newsletter .section-label {
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.newsletter .section-label::before {
+  display: none;
+}
+
+.newsletter > p {
+  margin: 14px 0 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.newsletter form {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter input[type="email"] {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+  background: transparent;
+}
+
+.newsletter input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.newsletter button {
+  padding: 0 18px;
+  border: 1px solid white;
+  color: var(--ink);
+  background: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.newsletter button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.newsletter small {
+  display: block;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.68rem;
+}
+
+.newsletter p[role="status"] {
+  margin-bottom: 0;
   color: white;
   background: #171716;
 }
@@ -2987,6 +3095,17 @@ figure {
     width: 100%;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .portfolio-category-intro {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 52px;
+    padding-bottom: 46px;
+  }
+
+  .portfolio-category-intro h1 {
+    font-size: clamp(3rem, 14vw, 5rem);
   }
 
   .portfolio-subnav a {

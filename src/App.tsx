@@ -234,7 +234,7 @@ function SiteHeader({ currentPath }: { currentPath: string }) {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href="/" aria-label="Honore Hartel — home">
-          H.H
+          Honore Hartel
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -346,6 +346,31 @@ function SiteHeader({ currentPath }: { currentPath: string }) {
 }
 
 function SiteFooter() {
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+
+  const handleNewsletterSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    if (!emailJsPublicKey || !emailJsServiceId || !emailJsTemplateId) {
+      setNewsletterStatus('error')
+      return
+    }
+
+    setNewsletterStatus('submitting')
+    try {
+      await emailjs.sendForm(emailJsServiceId, emailJsTemplateId, form, {
+        publicKey: emailJsPublicKey,
+        blockHeadless: true,
+        limitRate: { id: 'honore-newsletter', throttle: 10_000 },
+      })
+      form.reset()
+      setNewsletterStatus('success')
+    } catch (error) {
+      if (import.meta.env.DEV) console.error('Newsletter signup failed.', error)
+      setNewsletterStatus('error')
+    }
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-cta">
@@ -384,6 +409,21 @@ function SiteFooter() {
           Home of Dance
         </a>
       </nav>
+      <div className="newsletter">
+        <SectionLabel>Stay in the loop</SectionLabel>
+        <p>Occasional news about Honore’s work, classes, and new projects.</p>
+        <form onSubmit={handleNewsletterSubmit}>
+          <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required />
+          <input type="hidden" name="form_type" value="Newsletter signup" />
+          <button type="submit" disabled={newsletterStatus === 'submitting'}>
+            {newsletterStatus === 'submitting' ? 'Joining…' : 'Subscribe'}
+          </button>
+        </form>
+        <small>By subscribing, you agree to receive occasional emails from Honore Hartel.</small>
+        {newsletterStatus === 'success' && <p role="status">You’re on the list. Thank you.</p>}
+        {newsletterStatus === 'error' && <p role="status">Signup is temporarily unavailable. Please try again later.</p>}
+      </div>
       <p className="footer-copyright">
         © {new Date().getFullYear()} Honore Hartel. All rights reserved.
       </p>
@@ -618,7 +658,6 @@ function PortfolioSubnav({ currentHref }: { currentHref: string }) {
   return (
     <nav className="portfolio-subnav" aria-label="Portfolio sections">
       <div className="section-inner">
-        <span className="portfolio-subnav-label">Portfolio</span>
         <div>
           {portfolioLinks.map((item) => (
             <a className={item.href === currentHref ? 'is-current' : ''} href={item.href} key={item.href}>
@@ -628,6 +667,35 @@ function PortfolioSubnav({ currentHref }: { currentHref: string }) {
         </div>
       </div>
     </nav>
+  )
+}
+
+const categoryIntros = {
+  performance: {
+    title: 'Performance',
+    description:
+      'On stage, Honore moves across contemporary, traditional Rwandan, and street forms, often within a single piece. From festival stages to live productions, performance is where the inheritance he carries meets an audience, in the body and in the moment.',
+  },
+  choreography: {
+    title: 'Choreography',
+    description:
+      'As a choreographer, Honore builds movement that carries meaning as much as shape. His work spans music videos, commissioned pieces, and his own creations, drawing traditional Rwandan movement into a contemporary language. Each piece begins from a question, and the choreography is how he answers it.',
+  },
+  film: {
+    title: 'Film & Screen',
+    description:
+      'On screen, Honore works as both a dancer and an actor. His film and screen work ranges from dance films and music videos to roles in film and television, where movement becomes another way of telling a story. This is choreography made for the frame, and presence made for the lens.',
+  },
+}
+
+function PortfolioCategoryIntro({ category }: { category: keyof typeof categoryIntros }) {
+  const intro = categoryIntros[category]
+  return (
+    <header className="portfolio-category-intro section-inner">
+      <SectionLabel>Portfolio</SectionLabel>
+      <h1>{intro.title}</h1>
+      <p>{intro.description}</p>
+    </header>
   )
 }
 
@@ -695,10 +763,8 @@ function ProjectBlock({
 function PerformancePage() {
   return (
     <>
-      {/* <PageIntro eyebrow="Portfolio" title="Performance">
-        <p>A curated selection of Honore’s stage work, from Kigali to international stages.</p>
-      </PageIntro> */}
       <PortfolioSubnav currentHref="/portfolio/performance/" />
+      <PortfolioCategoryIntro category="performance" />
       <div className="portfolio-projects">
         {performanceWorks.slice(0, 3).map((work, index) => (
           <ProjectBlock
@@ -723,10 +789,8 @@ function PerformancePage() {
 function ChoreographyPage() {
   return (
     <>
-      {/* <PageIntro eyebrow="Portfolio" title="Choreography">
-        <p>Movement works shaped by Rwandan rhythm, contemporary practice, and an instinct for connection.</p>
-      </PageIntro> */}
       <PortfolioSubnav currentHref="/portfolio/choreography/" />
+      <PortfolioCategoryIntro category="choreography" />
       <div className="portfolio-projects">
         {choreographyWorks.map((work) => (
           <ProjectBlock
@@ -790,10 +854,8 @@ function FilmScreenPage() {
 
   return (
     <>
-      {/* <PageIntro eyebrow="Portfolio" title="Film & Screen">
-        <p>Acting, dance, and movement for camera.</p>
-      </PageIntro> */}
       <PortfolioSubnav currentHref="/portfolio/film-screen/" />
+      <PortfolioCategoryIntro category="film" />
       <div className="portfolio-projects">
         {films.map((film) => (
           <ProjectBlock
@@ -959,7 +1021,7 @@ function ClassesPage() {
       <section className="classes-overview section" aria-labelledby="home-of-dance-story">
         <div className="section-inner classes-story-grid">
           <div className="classes-copy">
-            <h2 id="home-of-dance-story">A growing dance community in Kigali.</h2>
+            <h2 id="home-of-dance-story">Movement, learning, and connection in Kigali.</h2>
             <p>
               Home of Dance is a Kigali-based dance platform founded in 2024, after two years of teaching classes and workshops. 
               It has grown into a home for movement in Rwanda, welcoming more than 
@@ -1121,9 +1183,9 @@ function PressPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Media" title="Press"/>
-        {/* <p>Interviews and features.</p>
-      </PageIntro> */}
+      <PageIntro eyebrow="Media" title="Press">
+        <p>Features, conversations, and stories about Honore’s work across dance, culture, and film.</p>
+      </PageIntro>
       <section className="press section">
         <div className="section-inner press-list">
           <article className="press-feature">
