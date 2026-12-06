@@ -332,12 +332,12 @@ figure {
   padding: 11px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 16px;
-  background: rgba(251, 250, 247, 0.88);
+  background: rgba(251, 250, 247, 0.98);
   box-shadow:
     0 18px 55px rgba(23, 23, 22, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(24px) saturate(120%);
-  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(50px) saturate(120%);
+  -webkit-backdrop-filter: blur(50px) saturate(120%);
   visibility: hidden;
   transform: translate(-50%, -8px);
   opacity: 0;
@@ -3132,6 +3132,12 @@ figure {
 
   .portfolio-project-copy h2 {
     font-size: clamp(3rem, 15vw, 5.5rem);
+    margin-left: 0 !important;
+  }
+
+  .portfolio-category-intro.section-inner,
+  .portfolio-project .section-inner {
+    width: min(calc(100% - 60px), var(--content));
   }
 
   .classes-video-block {
