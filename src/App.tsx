@@ -11,6 +11,8 @@ import portraitImage from './assets/honore-portrait.jpg'
 import romeoJulietImage from './assets/romeo-juliet.jpg'
 import stagePortraitImage from './assets/stage-portrait.jpg'
 import ensembleImage from './assets/ubumuntu-ensemble.jpg'
+import honoreMovementImage from './assets/honore-movement.jpg'
+import untoldStoryImage from './assets/untold-story.jpg'
 import ThreeScrollHero from './components/ThreeScrollHero'
 
 type PageMeta = {
@@ -34,10 +36,10 @@ const metaByPath: Record<string, PageMeta> = {
     description:
       'Selected international and Rwandan performance work by Honore Hartel, including Romeo / Juliet — Paradise and Gift of Time.',
   },
-  '/portfolio/teaching/': {
-    title: 'Teaching — Honore Hartel',
+  '/portfolio/choreography/': {
+    title: 'Choreography — Honore Hartel',
     description:
-      'Honore Hartel’s teaching journey through classes, workshops, and movement practice in Rwanda and internationally.',
+      'Selected choreography works by Honore Hartel, rooted in Rwandan movement and made for the stage and screen.',
   },
   '/portfolio/film-screen/': {
     title: 'Film & Screen — Honore Hartel',
@@ -79,7 +81,7 @@ function getPageMeta(path: string): PageMeta {
 
 const portfolioLinks = [
   { label: 'Performance', href: '/portfolio/performance/' },
-  { label: 'Teaching', href: '/portfolio/teaching/' },
+  { label: 'Choreography', href: '/portfolio/choreography/' },
   { label: 'Film & Screen', href: '/portfolio/film-screen/' },
 ]
 
@@ -137,11 +139,29 @@ const performanceWorks = [
   },
 ]
 
-const performanceCredits = [
-  ['Dear Children, Sincerely…', 'Actor & dancer', 'Sri Lanka · UAE', '2025'],
-  ['Fragility', 'Performer', 'Kigali, Rwanda', '2025'],
-  ['Rebirth', 'Choreographer & performer', 'Kigali, Rwanda', '2025'],
-  ['Metamorphosis', 'Co-choreographer & performer', 'Kigali, Rwanda', '2024'],
+const choreographyWorks = [
+  {
+    title: 'KIMO Dance Style',
+    year: '2025',
+    place: 'Kigali, Rwanda',
+    role: 'Choreography · Movement language',
+    description:
+      'A movement practice where Rwandan tradition meets modern dance styles, created to carry culture into a contemporary, global language.',
+    videoId: '2_JvU2gDASI',
+    image: stagePortraitImage,
+    tone: 'ochre',
+  },
+  {
+    title: 'TheNextGENA',
+    year: '2025',
+    place: 'Rwanda',
+    role: 'Choreography · Creative direction',
+    description:
+      'A national dance development initiative creating space for young dancers to learn, connect, create, perform, and grow.',
+    videoId: 'gOngYdInVNI',
+    image: ensembleImage,
+    tone: 'green',
+  },
 ]
 
 const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim() ?? ''
@@ -326,6 +346,31 @@ function SiteHeader({ currentPath }: { currentPath: string }) {
 }
 
 function SiteFooter() {
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+
+  const handleNewsletterSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    if (!emailJsPublicKey || !emailJsServiceId || !emailJsTemplateId) {
+      setNewsletterStatus('error')
+      return
+    }
+
+    setNewsletterStatus('submitting')
+    try {
+      await emailjs.sendForm(emailJsServiceId, emailJsTemplateId, form, {
+        publicKey: emailJsPublicKey,
+        blockHeadless: true,
+        limitRate: { id: 'honore-newsletter', throttle: 10_000 },
+      })
+      form.reset()
+      setNewsletterStatus('success')
+    } catch (error) {
+      if (import.meta.env.DEV) console.error('Newsletter signup failed.', error)
+      setNewsletterStatus('error')
+    }
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-cta">
@@ -364,6 +409,21 @@ function SiteFooter() {
           Home of Dance
         </a>
       </nav>
+      <div className="newsletter">
+        <SectionLabel>Stay in the loop</SectionLabel>
+        <p>Occasional news about Honore’s work, classes, and new projects.</p>
+        <form onSubmit={handleNewsletterSubmit}>
+          <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required />
+          <input type="hidden" name="form_type" value="Newsletter signup" />
+          <button type="submit" disabled={newsletterStatus === 'submitting'}>
+            {newsletterStatus === 'submitting' ? 'Joining…' : 'Subscribe'}
+          </button>
+        </form>
+        <small>By subscribing, you agree to receive occasional emails from Honore Hartel.</small>
+        {newsletterStatus === 'success' && <p role="status">You’re on the list. Thank you.</p>}
+        {newsletterStatus === 'error' && <p role="status">Signup is temporarily unavailable. Please try again later.</p>}
+      </div>
       <p className="footer-copyright">
         © {new Date().getFullYear()} Honore Hartel. All rights reserved.
       </p>
@@ -491,21 +551,23 @@ function HomePage() {
           <div className="about-grid">
             <div className="about-copy">
               <h2 id="about-title">Meet Honore</h2>
+              {/* <p className="letter-greeting">Dear friend,</p> */}
               <p>
-                Honore MANZI MURENGEZI, known as Honore Hartel, is a dance
-                artist, choreographer, teacher, and actor based in Kigali. His
-                work moves across performance, choreography, film, and
-                teaching, from intimate theatre productions to large
-                commemorative works, and from Kigali to stages in Germany, the
-                UAE, and Sri Lanka.
+                Honore Manzi Murengezi, known as Honore Hartel, is an international dance artist, choreographer, teacher, and 
+                actor based in Kigali, Rwanda. His work moves across performance, choreography, film,
+                 and dance education, from theatre productions in Kigali to stages in Germany, 
+                 the UAE, and Sri Lanka.
               </p>
               <p>
-                He is the founder of Home of Dance and the creator of KIMO, a
-                movement language rooted in Rwandan tradition and open to the
-                contemporary world. Across everything he does, his focus stays
-                the same: using movement to carry culture, tell stories, and
-                connect people.
+                He is the founder of Home of Dance and the creator of KIMO, a movement language 
+                rooted in Rwandan tradition and open to the contemporary world. His work has been 
+                featured internationally, including by Deutsche Welle, for the way it carries Rwandan 
+                culture into a modern, global language of movement.
               </p>
+              <p>
+               Across everything he does, his focus stays the same: using movement to carry culture, tell stories, and connect people.
+              </p>
+              {/* <p className="letter-signature">With warmth,<br />Honore</p> */}
               <a className="text-link" href="/portfolio/performance/">
                 View portfolio <ArrowRight />
               </a>
@@ -524,7 +586,8 @@ function HomePage() {
           <div className="stats-grid" aria-label="Career highlights">
             <Stat value={4} suffix="+" label="Years of experience" icon={<ClockIcon />} />
             <Stat value={4} label="Countries" icon={<GlobeIcon />} />
-            <Stat value={200} suffix="+" label="Students taught" icon={<StudentsIcon />} />
+            <Stat value={1000} suffix="+" label="Students taught" icon={<StudentsIcon />} />
+            <Stat value={100} suffix="+" label="Classes & Workshops" icon={<ClockIcon />} />
           </div>
         </div>
       </section>
@@ -591,43 +654,107 @@ function PageIntro({
   )
 }
 
-type PerformanceWork = (typeof performanceWorks)[number]
-
-function WorkCard({ work, featured = false }: { work: PerformanceWork; featured?: boolean }) {
-  const media = (
-    <img
-      src={work.image}
-      alt={work.alt}
-      width={work.width}
-      height={work.height}
-      loading={featured ? 'eager' : 'lazy'}
-    />
-  )
-
+function PortfolioSubnav({ currentHref }: { currentHref: string }) {
   return (
-    <article className={`work-card${featured ? ' work-card--featured' : ''}`}>
-      {work.href ? (
-        <a
-          className="work-media"
-          href={work.href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Watch ${work.title}`}
-        >
-          {media}
-          <span className="play-link">Watch <ArrowUpRight /></span>
-        </a>
-      ) : (
-        <figure className="work-media">{media}</figure>
-      )}
-      <div className="work-copy">
-        <div className="work-meta">
-          <span>{work.year}</span>
-          <span>{work.place}</span>
+    <nav className="portfolio-subnav" aria-label="Portfolio sections">
+      <div className="section-inner">
+        <div>
+          {portfolioLinks.map((item) => (
+            <a className={item.href === currentHref ? 'is-current' : ''} href={item.href} key={item.href}>
+              {item.label}
+            </a>
+          ))}
         </div>
-        <h2>{work.title}</h2>
-        <p className="work-role">{work.role}</p>
-        <p>{work.description}</p>
+      </div>
+    </nav>
+  )
+}
+
+const categoryIntros = {
+  performance: {
+    title: 'Performance',
+    description:
+      'On stage, Honore moves across contemporary, traditional Rwandan, and street forms, often within a single piece. From festival stages to live productions, performance is where the inheritance he carries meets an audience, in the body and in the moment.',
+  },
+  choreography: {
+    title: 'Choreography',
+    description:
+      'As a choreographer, Honore builds movement that carries meaning as much as shape. His work spans music videos, commissioned pieces, and his own creations, drawing traditional Rwandan movement into a contemporary language. Each piece begins from a question, and the choreography is how he answers it.',
+  },
+  film: {
+    title: 'Film & Screen',
+    description:
+      'On screen, Honore works as both a dancer and an actor. His film and screen work ranges from dance films and music videos to roles in film and television, where movement becomes another way of telling a story. This is choreography made for the frame, and presence made for the lens.',
+  },
+}
+
+function PortfolioCategoryIntro({ category }: { category: keyof typeof categoryIntros }) {
+  const intro = categoryIntros[category]
+  return (
+    <header className="portfolio-category-intro section-inner">
+      <SectionLabel>Portfolio</SectionLabel>
+      <h1>{intro.title}</h1>
+      <p>{intro.description}</p>
+    </header>
+  )
+}
+
+type ProjectBlockProps = {
+  title: string
+  year: string
+  place: string
+  role: string
+  description: string
+  image: string
+  alt: string
+  tone: string
+  videoId?: string
+  href?: string
+}
+
+function ProjectBlock({
+  title,
+  year,
+  place,
+  role,
+  description,
+  image,
+  alt,
+  tone,
+  videoId,
+  href,
+}: ProjectBlockProps) {
+  return (
+    <article className={`portfolio-project portfolio-project--${tone}`}>
+      <div className="section-inner portfolio-project-grid">
+        <div className="portfolio-project-copy">
+          <div className="work-meta"><span>{year}</span><span>{place}</span></div>
+          <h2 className="!ml-[-20px]">{title}</h2>
+          <p className="work-role">{role}</p>
+          <p>{description}</p>
+          {href && (
+            <a className="text-link" href={href} target="_blank" rel="noreferrer">
+              Watch the work <ArrowUpRight />
+            </a>
+          )}
+        </div>
+        <figure className="portfolio-project-media">
+          {videoId ? (
+            <div className="video-embed">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title={`${title} — Honore Hartel`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          ) : (
+            <img src={image} alt={alt} loading="lazy" />
+          )}
+          <figcaption>{title} · {year}</figcaption>
+        </figure>
       </div>
     </article>
   )
@@ -636,98 +763,66 @@ function WorkCard({ work, featured = false }: { work: PerformanceWork; featured?
 function PerformancePage() {
   return (
     <>
-      <PageIntro eyebrow="Portfolio" title="Performance">
-        <p>Selected stage and choreographic work.</p>
-      </PageIntro>
-      <section className="performance section" aria-label="Featured performances">
-        <div className="section-inner featured-work-grid">
-          {performanceWorks.slice(0, 2).map((work) => (
-            <WorkCard work={work} featured key={work.title} />
-          ))}
-        </div>
-        <details className="more-work section-inner">
-          <summary>
-            <span>See more</span>
-            <span className="summary-icon" aria-hidden="true">+</span>
-          </summary>
-          <div className="more-work-grid">
-            {performanceWorks.slice(2).map((work) => (
-              <WorkCard work={work} key={work.title} />
-            ))}
-          </div>
-          <div className="credits-table" aria-label="Additional performance credits">
-            <h2>Additional credits</h2>
-            {performanceCredits.map(([title, role, place, year]) => (
-              <div className="credit-row" key={title}>
-                <h3>{title}</h3>
-                <p>{role}</p>
-                <p>{place}</p>
-                <time>{year}</time>
-              </div>
-            ))}
-          </div>
-        </details>
-      </section>
-      <NextPage href="/portfolio/teaching/" label="Next" title="Teaching" />
+      <PortfolioSubnav currentHref="/portfolio/performance/" />
+      <PortfolioCategoryIntro category="performance" />
+      <div className="portfolio-projects">
+        {performanceWorks.slice(0, 3).map((work, index) => (
+          <ProjectBlock
+            key={work.title}
+            title={work.title}
+            year={work.year}
+            place={work.place}
+            role={work.role}
+            description={work.description}
+            image={work.image}
+            alt={work.alt}
+            tone={['ink', 'rust', 'blue'][index]}
+            href={work.href}
+          />
+        ))}
+      </div>
+      <PortfolioDownload />
     </>
   )
 }
 
-function TeachingPage() {
+function ChoreographyPage() {
   return (
     <>
-      <PageIntro eyebrow="Portfolio" title="Teaching">
-        <p>A teaching practice shaped by movement, exchange, and care.</p>
-      </PageIntro>
-      <section className="teaching-journey section" aria-labelledby="teaching-journey-title">
-        <div className="section-inner teaching-journey-grid">
-          <div className="teaching-copy">
-            <SectionLabel>Teaching journey</SectionLabel>
-            <h2 id="teaching-journey-title">Movement is something we share.</h2>
-            <p>
-              Honore’s teaching has grown alongside his work as a performer,
-              from regular classes in Kigali to workshops for children,
-              emerging dancers, and professional artists. His sessions draw on
-              Rwandan traditional movement, Afro Fusion, hip hop, dancehall,
-              and contemporary practice.
-            </p>
-            <p>
-              The aim is not to make every body move in the same way. It is to
-              build confidence, musicality, discipline, and the freedom to find
-              a movement language of your own.
-            </p>
-          </div>
-          <div className="teaching-reel">
-            <div className="instagram-video">
-              {/* <InstagramReel/> */}
-              <iframe
-                src="https://www.instagram.com/reel/DWgZhyqDAXw/embed/"
-                title="Honore Hartel teaching an international dance class"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-            <a
-              className="media-external-link"
-              href="https://www.instagram.com/reel/DWgZhyqDAXw/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Teaching reel · Watch on Instagram <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-      </section>
-      <section className="teaching-numbers" aria-label="Teaching highlights">
-        <div className="section-inner teaching-number-grid">
-          <div><strong>6+</strong><span>Workshops given</span></div>
-          <div><strong>25+</strong><span>Classes</span></div>
-          <div><strong>200+</strong><span>Students taught</span></div>
-        </div>
-      </section>
-      <NextPage href="/portfolio/film-screen/" label="Next" title="Film & Screen" />
+      <PortfolioSubnav currentHref="/portfolio/choreography/" />
+      <PortfolioCategoryIntro category="choreography" />
+      <div className="portfolio-projects">
+        {choreographyWorks.map((work) => (
+          <ProjectBlock
+            key={work.title}
+            title={work.title}
+            year={work.year}
+            place={work.place}
+            role={work.role}
+            description={work.description}
+            image={work.image}
+            alt={`${work.title} by Honore Hartel`}
+            tone={work.tone}
+            videoId={work.videoId}
+          />
+        ))}
+      </div>
+      <PortfolioDownload />
     </>
+  )
+}
+
+function PortfolioDownload() {
+  return (
+    <div className="portfolio-download section-inner">
+      <div>
+        <SectionLabel>Portfolio PDF</SectionLabel>
+        <h2>Take the full history with you.</h2>
+      </div>
+      <a className="button button--line" href="https://storage.googleapis.com/honoremanzimurengezi/HMM_Portfolio%20(1).pdf" target="_blank" rel="noreferrer">
+        Download full portfolio <ArrowUpRight />
+      </a>
+    </div>
   )
 }
 
@@ -736,59 +831,49 @@ function FilmScreenPage() {
     {
       title: 'Untold Story',
       year: '2025',
+      place: 'Rwanda',
       role: 'Actor · Dancer · Creative',
       description:
         'An intimate short film about the silent battles dancers carry beyond the glow of the stage, created with Kiseki Films.',
       videoId: 'Wo2TUVKasP0',
+      image: untoldStoryImage,
+      tone: 'rose',
     },
     {
       title: 'Where Am I Going?',
       year: '2026',
+      place: 'Rwanda',
       role: 'Short film',
       description:
         'A movement-led short film from Honore Hartel, created for the screen.',
       videoId: 'xEiYcVraQ6o',
+      image: honoreMovementImage,
+      tone: 'night',
     },
   ]
 
   return (
     <>
-      <PageIntro eyebrow="Portfolio" title="Film & Screen">
-        <p>Acting, dance, and movement for camera.</p>
-      </PageIntro>
-      <section className="film-feature section">
-        <div className="section-inner film-card-grid">
-          {films.map((film) => (
-            <article className="film-card" key={film.videoId}>
-              <div className="video-embed film-video">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${film.videoId}`}
-                  title={`${film.title} — short film by Honore Hartel`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
-              <div className="film-copy">
-                <div className="work-meta"><span>{film.year}</span><span>Short film</span></div>
-                <h2>{film.title}</h2>
-                <p className="work-role">{film.role}</p>
-                <p>{film.description}</p>
-                <a
-                  className="text-link"
-                  href={`https://www.youtube.com/watch?v=${film.videoId}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Watch on YouTube <ArrowUpRight />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <NextPage href="/contact/" label="For screen and acting enquiries" title="Get in touch" />
+      <PortfolioSubnav currentHref="/portfolio/film-screen/" />
+      <PortfolioCategoryIntro category="film" />
+      <div className="portfolio-projects">
+        {films.map((film) => (
+          <ProjectBlock
+            key={film.videoId}
+            title={film.title}
+            year={film.year}
+            place={film.place}
+            role={film.role}
+            description={film.description}
+            image={film.image}
+            alt={`${film.title} — short film by Honore Hartel`}
+            tone={film.tone}
+            videoId={film.videoId}
+            href={`https://www.youtube.com/watch?v=${film.videoId}`}
+          />
+        ))}
+      </div>
+      <PortfolioDownload />
     </>
   )
 }
@@ -936,39 +1021,49 @@ function ClassesPage() {
       <section className="classes-overview section" aria-labelledby="home-of-dance-story">
         <div className="section-inner classes-story-grid">
           <div className="classes-copy">
-            <h2 id="home-of-dance-story">A growing dance community in Kigali.</h2>
+            <h2 id="home-of-dance-story">Movement, learning, and connection in Kigali.</h2>
             <p>
-              Home of Dance is a dance teaching and collaborative platform
-              based in Kigali, not just a place to learn, but a growing
-              community where dancers, teachers, and creatives come together.
-              It runs weekly classes in Afro Fusion and Afro Hip Hop for
-              children, alongside pop-up workshops with local and visiting
-              artists. Whether you're stepping into a class for the first time
-              or deepening a lifelong practice, there's a space for you here.
+              Home of Dance is a Kigali-based dance platform founded in 2024, after two years of teaching classes and workshops. 
+              It has grown into a home for movement in Rwanda, welcoming more than 
+              300 students of all ages and levels, from children to adults, 
+              and has hosted 7 teachers of different styles. Without a permanent 
+              space of its own, Home of Dance runs weekly open-level classes and 
+              pop-up workshops across the city, and since 2025 has partnered with 
+              Institut Français Rwanda to host regular classes.
+
             </p>
             <p>
-              Since 2024, Home of Dance has welcomed 200+ students and hosted
-              guest teachers across many styles, and it keeps growing, building
-              toward a permanent studio: a lasting home for dance in Rwanda.
+              In 2026, in collaboration with African Mirror, Home of Dance 
+              initiated TheNextGENA, a national program to discover and develop 
+              the next generation of Rwandan dancers.  It travels across the 
+              country to reach dancers where they are, having already worked 
+              in three of Rwanda's five provinces and trained more than 150 
+              dancers. Rather than teaching from scratch, TheNextGENA helps 
+              young dancers shape their own creative voice from what they already 
+              carry, and connects them to stages, crews, and real opportunities. 
+              The long-term vision is to establish TheNextGENA as an annual 
+              flagship event for African dance, a platform where emerging talent
+               is seen, developed, and given a future.
             </p>
           </div>
           <div className="classes-video-block">
             <div className="home-of-dance-video">
               <iframe
-                src="https://www.instagram.com/reel/DbbVwe3OjEb/embed/"
-                title="Home of Dance Season 2 class highlights"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                src="https://www.youtube-nocookie.com/embed/gOngYdInVNI"
+                title="Home of Dance"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 loading="lazy"
               />
             </div>
             <a
               className="media-external-link"
-              href="https://www.instagram.com/reel/DbbVwe3OjEb/"
+              href="https://www.youtube.com/watch?v=gOngYdInVNI"
               target="_blank"
               rel="noreferrer"
             >
-              Season 2 highlights · Watch on Instagram <ArrowUpRight />
+              Home of Dance · Watch on YouTube <ArrowUpRight />
             </a>
           </div>
         </div>
@@ -976,7 +1071,7 @@ function ClassesPage() {
       <section className="booking-paths section" aria-labelledby="booking-paths-title">
         <div className="section-inner">
           <SectionLabel>Booking</SectionLabel>
-          <h2 id="booking-paths-title">Choose how you want to dance.</h2>
+          <h2 id="booking-paths-title">Book your spot</h2>
           <div className="booking-path-grid">
             <article>
               <span>01</span>
@@ -999,6 +1094,28 @@ function ClassesPage() {
                 Request here <ArrowRight />
               </a>
             </article>
+          </div>
+        </div>
+      </section>
+      <section className="nextgena section" aria-labelledby="nextgena-title">
+        <div className="section-inner nextgena-grid">
+          <div>
+            <SectionLabel>TheNextGENA</SectionLabel>
+            <h2 id="nextgena-title">Growing Rwanda’s next generation of dancers.</h2>
+          </div>
+          <div>
+            <p>
+              TheNextGENA is a national dance development initiative created by Home of
+              Dance × African Mirror, dedicated to nurturing the next generation of dancers
+              and strengthening Rwanda’s dance ecosystem. Through dance education, creative
+              exchange, collaboration, performance, and professional opportunities, it
+              connects dancers, teachers, choreographers, crews, communities, and creative
+              institutions across Rwanda, creating spaces where people can learn, connect,
+              create, perform, and grow.
+            </p>
+            <a className="text-link" href="https://www.youtube.com/watch?v=gOngYdInVNI" target="_blank" rel="noreferrer">
+              Watch TheNextGENA <ArrowUpRight />
+            </a>
           </div>
         </div>
       </section>
@@ -1067,31 +1184,35 @@ function PressPage() {
   return (
     <>
       <PageIntro eyebrow="Media" title="Press">
-        <p>Interviews and features.</p>
+        <p>Features, conversations, and stories about Honore’s work across dance, culture, and film.</p>
       </PageIntro>
       <section className="press section">
         <div className="section-inner press-list">
-          {press.map((item) => (
-            <a href={item.href} target="_blank" rel="noreferrer" className="press-item" key={item.href}>
-              <span>{item.source}</span>
-              <h2>{item.title}</h2>
-              <p>{item.type}</p>
-              <ArrowUpRight />
-            </a>
-          ))}
+          <article className="press-feature">
+            <div className="video-embed press-video">
+              <iframe
+                src="https://www.dw.com/en/how-tradition-moves-forward-in-rwanda/video-76792121"
+                title="Deutsche Welle feature on Honore Hartel"
+                allow="autoplay; fullscreen"
+                loading="lazy"
+              />
+            </div>
+            <div className="press-feature-copy">
+              <span>{press[0].source}</span>
+              <h2>{press[0].title}</h2>
+              <p>{press[0].type}</p>
+              <a className="text-link" href={press[0].href} target="_blank" rel="noreferrer">Open feature <ArrowUpRight /></a>
+            </div>
+          </article>
+          <a href={press[1].href} target="_blank" rel="noreferrer" className="press-item press-clipping">
+            <span>{press[1].source}</span>
+            <h2>{press[1].title}</h2>
+            <p>{press[1].type}</p>
+            <ArrowUpRight />
+          </a>
         </div>
       </section>
     </>
-  )
-}
-
-function NextPage({ href, label, title }: { href: string; label: string; title: string }) {
-  return (
-    <a className="next-page" href={href}>
-      <span>{label}</span>
-      <strong>{title}</strong>
-      <ArrowRight />
-    </a>
   )
 }
 
@@ -1129,8 +1250,8 @@ function App() {
     case '/portfolio/performance/':
       page = <PerformancePage />
       break
-    case '/portfolio/teaching/':
-      page = <TeachingPage />
+    case '/portfolio/choreography/':
+      page = <ChoreographyPage />
       break
     case '/portfolio/film-screen/':
       page = <FilmScreenPage />

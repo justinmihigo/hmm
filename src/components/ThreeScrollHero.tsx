@@ -146,6 +146,8 @@ const heroSlides: HeroSlide[] = videoSlide
   ? [photoSlides[0], videoSlide, ...photoSlides.slice(1)]
   : photoSlides
 
+const skipStorageKey = 'honore-hartel-intro-skipped'
+
 const clamp = (value: number, minimum = 0, maximum = 1) =>
   Math.min(maximum, Math.max(minimum, value))
 
@@ -189,7 +191,12 @@ export default function ThreeScrollHero() {
     getReducedMotionPreference,
   )
   const [status, setStatus] = useState<HeroStatus>('loading')
-  const staticMode = reducedMotion || status === 'unsupported'
+  const [skipIntro, setSkipIntro] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.localStorage.getItem(skipStorageKey) === 'true',
+  )
+  const staticMode = reducedMotion || status === 'unsupported' || skipIntro
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -201,7 +208,7 @@ export default function ThreeScrollHero() {
   }, [])
 
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion || skipIntro) return
 
     const story = storyRef.current
     const sticky = stickyRef.current
@@ -588,7 +595,7 @@ export default function ThreeScrollHero() {
       renderer?.renderLists.dispose()
       renderer?.dispose()
     }
-  }, [reducedMotion])
+  }, [reducedMotion, skipIntro])
 
   const scrollToSlide = (index: number) => {
     const story = storyRef.current
@@ -638,7 +645,14 @@ export default function ThreeScrollHero() {
         />
         <div className="home-hero-shade" aria-hidden="true" />
 
-        <a className="hero-skip" href="#kimo">
+        <a
+          className="hero-skip"
+          href="#about"
+          onClick={() => {
+            window.localStorage.setItem(skipStorageKey, 'true')
+            setSkipIntro(true)
+          }}
+        >
           Skip visual introduction
         </a>
 
